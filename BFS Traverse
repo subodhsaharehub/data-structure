@@ -8,7 +8,7 @@ int main()
 {
     int n, start;
     int adj[MAX][MAX];
-    int visited[MAX];
+    int visited[MAX] = {0};
     int q[MAX];
 
     int front = -1, rear = -1;
@@ -28,11 +28,6 @@ int main()
 
     cout << "Enter starting vertex";
     cin >> start;
-
-    for(int i = 0; i < n; i++)
-    {
-        visited[i] = 0;
-    }
 
     front = rear = 0;
     q[rear] = start;
