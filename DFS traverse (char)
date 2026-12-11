@@ -1,0 +1,54 @@
+#include <iostream>
+using namespace std;
+#define MAX 20
+
+int main()
+{
+    int n;
+    char start;
+    int adj[MAX][MAX];
+    int visited[MAX] = {0};
+    int stack[MAX];
+
+    int top = -1;
+
+    cout << "Enter no of vertices";
+    cin >> n;
+
+    cout << "Enter adjacency matrix\n";
+
+    for(int i = 0; i < n; i++)
+    {
+        for(int j = 0; j < n; j++)
+        {
+            cin >> adj[i][j];
+        }
+    }
+
+    cout << "Enter starting vertex : ";
+    cin >> start;
+
+    int s = start - 'A';
+
+    stack[++top] = s;
+    visited[s] = 1;
+
+    cout << "DFS Traversal:";
+
+    while(top!=-1)
+    {
+        int node = stack[top--];
+        cout << char (node + 'A') << " ";
+
+        for(int i=n-1; i>=0; i--)
+        {
+            if(adj[node][i]==1 && !visited[i])
+            {
+                stack[++top] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+
+    return 0;
+}
