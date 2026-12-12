@@ -1,0 +1,19 @@
+#include<iostream>
+using namespace std;
+
+int binarySearch(int arr[], int n, int i, int key){
+    if(i==n){
+        return -1;
+    }
+    if(arr[i] == key){
+        return i;
+    }else{
+    binarySearch(arr,7,i+1,4);
+} 
+}
+
+int main(){
+    int arr[7] = {1,2,3,4,5,6,7};
+    cout<<binarySearch(arr,7,0,4); 
+    return 0;
+}
