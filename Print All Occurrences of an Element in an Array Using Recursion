@@ -1,0 +1,24 @@
+#include<iostream>
+using namespace std;
+
+void Occurrences(int arr[], int n, int key,int i){
+    if(i==n){
+        return ;
+    }
+
+    if(arr[i] == key){
+        cout<<i<<" ";
+    }
+
+    Occurrences(arr,n,key,i+1);
+    
+}
+
+int main(){
+    int arr[9] = {3,2,4,5,6,2,7,2,2};
+    int n = 7;
+    int key = 2;
+    Occurrences(arr,n,key,0);
+
+    return 0;
+}
