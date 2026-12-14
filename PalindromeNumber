@@ -1,0 +1,13 @@
+class Solution {
+public:
+    bool isPalindrome(int x) {
+        long long temp = 0;
+        int original = x;
+        while(x>0){
+        int n = x%10;
+        temp = (temp*10)+n;
+        x = x/10;
+    }
+        return temp == original;
+    }
+};
