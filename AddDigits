@@ -1,0 +1,21 @@
+class Solution {
+public:
+
+    int helper(int n){
+        int temp = 0;
+        while(n>0){
+            int x = n%10;
+            temp += x;
+            n = n/10;
+        }
+        return temp;
+    }
+
+    int addDigits(int num) {
+      if(num<10){
+        return num;
+      }  
+      num = helper(num);
+      return addDigits(num);
+    }
+};
