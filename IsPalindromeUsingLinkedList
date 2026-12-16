@@ -1,0 +1,83 @@
+#include<iostream>
+#include<vector>
+using namespace std;
+
+class Node{
+    public:
+    int data;
+    Node* next;
+
+    public:
+    Node(int val){
+        data = val;
+        next = NULL;
+    }
+};
+
+class list{
+public:
+    Node* head;
+    Node* tail;
+    public:
+    list(){
+        head = NULL;
+        tail = NULL;
+    }
+
+
+void push_front(int val){
+    Node* newnode = new Node(val);
+
+    if(head == NULL){
+        head = tail = newnode;
+    }else{
+        newnode->next = head;
+        head = newnode; 
+    }
+}
+
+void printll(){
+        Node* temp = head;
+
+        while(temp != NULL){
+            cout<<temp->data<<" -> ";
+            temp = temp->next;
+        }
+        cout<<"NULL\n";
+    }
+
+};
+
+bool isPalindrome(Node* head){
+    vector<int> temp;
+
+    while(head != NULL){
+        temp.push_back(head->data);
+        head = head->next;
+    }
+    int s = 0;
+    int e = temp.size()-1;
+    while(s<=e){
+        if(temp[s] == temp[e]){
+            s++;
+            e--;
+        }else{
+            return false;
+        }
+    }
+    return true;
+}
+
+int main(){
+    list ll;
+    ll.push_front(1);
+    ll.push_front(2);
+    ll.push_front(2);
+    ll.push_front(1);
+
+    ll.printll();
+
+    cout<<isPalindrome(ll.head);
+
+    return 0;
+}
