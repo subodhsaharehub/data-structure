@@ -1,0 +1,18 @@
+#include<iostream>
+using namespace std;
+
+int main(){
+    int age;
+    cin>>age;
+    
+    try{
+        if(age<0)
+            throw age;
+            
+        cout<<"age = "<<age;
+    }
+    catch (int x){
+        cout<<"invalid age: "<<x;
+    }
+    return 0;
+}
