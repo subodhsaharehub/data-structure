@@ -1,0 +1,23 @@
+class Solution {
+public:
+    bool isPalindrome(ListNode* head) {
+        vector<int> temp;
+
+        while(head != NULL){
+            temp.push_back(head->val);
+            head = head->next;
+        }
+
+        int s = 0;
+        int e = temp.size()-1;
+        while(s<=e){
+            if(temp[s] == temp[e]){
+            s++;
+            e--;
+        }else{
+            return false;
+        }
+    }
+    return true;
+    }
+};
