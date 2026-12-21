@@ -1,0 +1,27 @@
+class Solution {
+public:
+int binarysearch(vector<int>& nums,int si,int ei, int target){
+    
+    if(si>ei){
+        return si;
+    }
+
+    int mid = (si+ei)/2;
+
+    if(nums[mid] == target){
+        return mid;
+    }
+
+    if(nums[mid] > target){
+        return binarysearch(nums, si, mid-1, target);
+    }else{
+        return binarysearch(nums, mid+1, ei, target);
+    }
+
+    
+}
+
+    int searchInsert(vector<int>& nums, int target) {
+       return binarysearch(nums,0, nums.size()-1, target);
+    }
+};
