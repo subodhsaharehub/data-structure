@@ -1,0 +1,30 @@
+class Solution {
+public:
+    int strStr(string haystack, string needle) {
+        int n = haystack.size() - needle.size();
+
+        if(needle.empty()) return 0;
+        if(n < 0) return -1;
+
+        int i = 0;
+
+        while(i <= n) {
+            bool exist = true;
+
+            for(int j = 0; j < needle.size(); j++) {
+                if(haystack[i+j] != needle[j]) {
+                    exist = false;
+                    break;
+                }
+            }
+
+            if(exist == true) {
+                return i;
+            }
+
+            i++;
+        }
+
+        return -1;
+    }
+};
