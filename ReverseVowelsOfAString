@@ -1,0 +1,42 @@
+class Solution {
+public:
+    string reverseVowels(string s) {
+        int si = 0;
+        int ei = s.size()-1;
+        int n = s.size();
+
+        while(si<ei){
+
+            while(si<ei){
+                if(  s[si] != 'a' && s[si] != 'e' && s[si] != 'i' &&
+                     s[si] != 'o' && s[si] != 'u' &&
+                     s[si] != 'A' && s[si] != 'E' && s[si] != 'I' &&
+                     s[si] != 'O' && s[si] != 'U'){
+                        si++;
+                }else{
+                    break;
+                }
+            }
+
+            while(si<ei){
+                if(  s[ei] != 'a' && s[ei] != 'e' && s[ei] != 'i' &&
+                     s[ei] != 'o' && s[ei] != 'u' &&
+                     s[ei] != 'A' && s[ei] != 'E' && s[ei] != 'I' &&
+                     s[ei] != 'O' && s[ei] != 'U'){
+                        ei--;
+                }else{
+                    break;
+                }
+            }
+
+            if(si<ei){
+                swap(s[si],s[ei]);
+                si++;
+                ei--;
+            }
+
+            }
+        
+        return s;
+    }
+};
