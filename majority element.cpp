@@ -1,22 +1,19 @@
 class Solution {
 public:
     int majorityElement(vector<int>& nums) {
-        int count = 0;
-        int candidate = 0;
+        int freq=0;
+        int ans=0;
 
-        for(int i = 0; i < nums.size(); i++) {
-            if(count == 0) {
-                candidate = nums[i];
+        for(int i=0; i<nums.size(); i++){
+            if(freq==0){
+                ans=nums[i];
             }
-
-            if(nums[i] == candidate) {
-                count++;
-            }
-            else {
-                count--;
+            if(ans==nums[i]){
+                freq++;
+            }else{
+                freq--;
             }
         }
-
-        return candidate;
+        return ans;
     }
 };
