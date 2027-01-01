@@ -1,0 +1,26 @@
+class Solution {
+public:
+    int maxArea(vector<int>& height) {
+        int l = 0;
+        int r = height.size()-1;
+        int maxwater = 0;
+
+        while(l<r){
+            int n = 0;
+            if(height[l] <= height[r]){
+                n = (r-l)*height[l];
+                if(maxwater<n){
+                    maxwater = n;
+                }
+                l++;
+            }else{
+                n = (r-l)*height[r];
+                if(maxwater<n){
+                    maxwater = n;
+                }
+                r--;
+            }
+        }
+        return maxwater;
+    }
+};
